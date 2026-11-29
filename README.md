@@ -16,7 +16,10 @@ Docs: [predictygraph.github.io](https://predictygraph.github.io/reference/javasc
 
 <pre class="pdg">
 graph dir=LR
-pod "Pod" -> sched "HAMi scheduler" -> gpu "GPU"
+pod "Pod"
+sched "HAMi scheduler"
+gpu "GPU"
+pod -> sched -> gpu
 </pre>
 ```
 
@@ -33,6 +36,16 @@ import { render } from "predictygraph";
 
 element.innerHTML = render(source, { theme: "hami" });
 ```
+
+## Dark and light mode
+
+Give a second theme for dark mode, and diagrams follow the site's mode switch:
+
+```html
+<script>pdg.initialize({ theme: "github-light", darkTheme: "dracula" });</script>
+```
+
+Dark mode is read from `<html>` or `<body>`: a `dark` or `light` class, or `data-theme`, `data-color-scheme`, `data-bs-theme`, `data-mode` or `data-md-color-scheme` (Material for MkDocs `slate`). Without one, the system setting (`prefers-color-scheme`) decides. Diagrams are redrawn when either changes. A switch that works differently can call `pdg.setColorScheme("dark" | "light" | "auto")`. `data-theme` on a diagram's own element pins that diagram to one theme.
 
 API, options and themes: [predictygraph.github.io/reference/javascript](https://predictygraph.github.io/reference/javascript/).
 

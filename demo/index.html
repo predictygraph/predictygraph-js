@@ -3,21 +3,43 @@
 <head>
   <meta charset="utf-8">
   <title>predictygraph-js demo</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; background: #ffffff; color: #111827; }
+    html.dark body { background: #111827; color: #e5e7eb; }
+  </style>
   <script src="../dist/index.iife.js"></script>
+  <script>pdg.initialize({ theme: "github-light", darkTheme: "dracula" });</script>
 </head>
 <body>
-  <pre class="pdg">
-graph dir=LR
-pod "Pod" -> sched "Scheduler" -> node "Node"
-  </pre>
+  <button id="mode" type="button">Dark mode</button>
 
   <pre class="pdg">
-graph dir=TB theme=hami
+graph dir=LR
+pod "Pod"
+sched "Scheduler"
+node "Node"
+pod -> sched -> node
+  </pre>
+
+  <pre class="pdg" data-theme="hami">
+graph dir=TB
 group k8s "Kubernetes" {
   pod "Pod"; sched "HAMi scheduler"; dp "Device plugin"
 }
 gpu "GPU"
 pod -> sched -> dp -> gpu
   </pre>
+
+  <script>
+    // The site's own switch: diagrams follow the dark/light class on <html>.
+    const button = document.getElementById("mode");
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const dark = !root.classList.contains("dark");
+      root.classList.toggle("dark", dark);
+      root.classList.toggle("light", !dark);
+      button.textContent = dark ? "Light mode" : "Dark mode";
+    });
+  </script>
 </body>
 </html>
